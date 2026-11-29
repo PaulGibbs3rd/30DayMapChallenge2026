@@ -41,11 +41,11 @@ Separate role-ready layers are the simplest setup. A file geodatabase or a query
 
 ## Build and export a tactile map
 
-![ArcGIS Pro showing source layers for the Seattle library neighborhood on the left and the Tactile Map add-in on the right. Its 3D hexagon preview shows buildings, roads, sidewalks, crossings, and the library entrance star.](assets/seattle-tactile-map-arcgis-pro.png)
+![ArcGIS Pro showing Seattle neighborhood layers alongside the Tactile Map add-in. The square plate preview shows a print and Braille title, north arrow, library entrance star, and touch legend.](assets/seattle-tactile-map-arcgis-pro-square.png)
 
-*The Tactile Map add-in in ArcGIS Pro. The left side shows the source layers and the right side shows the 3D preview with Hexagon selected. The Day 28 export shown above uses the Square layout.*
+*The Tactile Map add-in in ArcGIS Pro with the Seattle source layers on the left and the 250 mm square Day 28 plate on the right. The preview shows the title and north arrow above the map and the touch legend below it.*
 
-[Open the full-size ArcGIS Pro screenshot](assets/seattle-tactile-map-arcgis-pro.png)
+[Open the full-size ArcGIS Pro screenshot](assets/seattle-tactile-map-arcgis-pro-square.png)
 
 1. Install the [v1.3 ArcGIS Pro add-in](https://github.com/PaulGibbs3rd/STL-Export-ArcGIS-Pro/blob/main/STL%20Export%20Tool.esriAddinX) on Windows with ArcGIS Pro 3.7 and open **STL Export → Tactile Map**. Click **Braille Library** to try the embedded Day 28 recipe. The example includes its features and sampled terrain.
 2. For your own map, add the local source layers, click **Refresh layers**, and assign each layer to its role. Select an elevation raster or **Scene Ground** and set the source elevation units if you want terrain. Enter a title and source credits.
