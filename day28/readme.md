@@ -8,9 +8,21 @@ I built a 3D-printable map of the blocks around Seattle’s Washington Talking B
 
 *Slicer preview of the Washington Talking Book & Braille Library plate. The upper band holds the title and north arrow. The lower band holds the touch key.*
 
-The key repeats the map’s patterns in raised form, with a continuous rib for a road, spaced dots for a sidewalk, diagonal ribs for a building, and three raised bars for a marked crossing. A matching star is labeled **You are here** in print and Braille. The colors in the slicer preview distinguish the filament assignments. The raised patterns carry that information by touch.
-
 [Download the 250 mm Seattle 3MF](print/seattle-braille-library-square.3mf) · [ArcGIS Pro add-in and source](https://github.com/PaulGibbs3rd/STL-Export-ArcGIS-Pro) · [Built-in Seattle recipe](https://github.com/PaulGibbs3rd/STL-Export-ArcGIS-Pro/blob/main/Tactile/Samples/Seattle-Braille-Library.json)
+
+## How to read the textures by touch
+
+Each feature has its own raised shape or texture. The touch key repeats the same patterns beside raised print and Braille labels, so readers can compare a sample with what they feel on the map. Filament colors add visual contrast.
+
+| Feature | What you feel |
+| --- | --- |
+| Roads | A continuous raised ridge follows the street centerline, giving a finger an unbroken path between intersections. |
+| Sidewalks | A row of spaced raised dots follows the pedestrian line. The gaps between dots distinguish it from the road ridge beside it. |
+| Buildings | Parallel diagonal ribs fill the raised footprint. The pattern extends across the surface so a reader can feel the area a building occupies. |
+| Marked crossings | Three short, parallel bars sit above the road and sidewalk textures. The bars run across the direction of travel, so a finger following the crossing passes over them in sequence. A round marker indicates a crossing whose direction could not be determined. |
+| You are here | A raised five-point star marks the estimated library entrance. The touch key repeats the star beside its label. |
+
+I used *Tactile Mapping: Cartography for People with Visual Impairments*, edited by Vincent van Altena and Jakub Wabiński (Esri Press, 2025), as a design reference. Amy L. Griffin’s chapter on map symbols describes how shape, spacing, and orientation can convey information through touch. On this map, a finger can follow a continuous road line, track a dotted sidewalk, or feel the direction of a crossing from the arrangement of its bars. [Esri Press book page](https://www.esri.com/en-us/esri-press/browse/tactile-mapping-cartography-for-people-with-visual-impairments) · [Chapter 4 sample](https://www.esri.com/content/dam/esrisites/en-us/esri-press/book-pages/sample-page/tactile-mapping.pdf)
 
 ## What data you need
 
@@ -28,6 +40,12 @@ For a new location, load **at least one queryable vector feature layer** with a 
 Separate role-ready layers are the simplest setup. A file geodatabase or a queryable feature service works. For Overture, extract the local building footprints and transportation lines and load them into ArcGIS Pro as feature layers. If you use a shared transportation layer, expose the scalar `subtype`, `class`, and `subclass` fields for filtering, or use an explicit `tactile_role` field. Materialize sidewalk and crossing spans as their own geometries before loading them. Use known crossing or sidewalk inventories when coverage matters. [Overture transportation schema](https://docs.overturemaps.org/schema/reference/transportation/segment/)
 
 ## Build and export a tactile map
+
+![ArcGIS Pro showing source layers for the Seattle library neighborhood on the left and the Tactile Map add-in on the right. Its 3D hexagon preview shows buildings, roads, sidewalks, crossings, and the library entrance star.](assets/seattle-tactile-map-arcgis-pro.png)
+
+*The Tactile Map add-in in ArcGIS Pro. The left side shows the source layers and the right side shows the 3D preview with Hexagon selected. The Day 28 export shown above uses the Square layout.*
+
+[Open the full-size ArcGIS Pro screenshot](assets/seattle-tactile-map-arcgis-pro.png)
 
 1. Install the [v1.3 ArcGIS Pro add-in](https://github.com/PaulGibbs3rd/STL-Export-ArcGIS-Pro/blob/main/STL%20Export%20Tool.esriAddinX) on Windows with ArcGIS Pro 3.7 and open **STL Export → Tactile Map**. Click **Braille Library** to try the embedded Day 28 recipe. The example includes its features and sampled terrain.
 2. For your own map, add the local source layers, click **Refresh layers**, and assign each layer to its role. Select an elevation raster or **Scene Ground** and set the source elevation units if you want terrain. Enter a title and source credits.
