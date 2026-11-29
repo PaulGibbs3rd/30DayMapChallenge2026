@@ -3,25 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Day 28 of Paul Gibbs's 30DayMapChallenge 2026: Feeling. Planned map; explore the theme and project links.">
-  <meta name="theme-color" content="#f5f0e5">
-  <title>Day 28: Feeling | 30DayMapChallenge 2026</title>
-  <link rel="stylesheet" href="../directory/placeholder.css">
+  <meta name="description" content="A tactile Seattle map for Day 28 of the 30DayMapChallenge, with the data requirements and ArcGIS Pro workflow for making your own.">
+  <title>Day 28 · Touch · A Seattle map you can read by touch</title>
+  <style>
+    :root { color-scheme: light; --ink: #182723; --muted: #434f49; --paper: #f7f5ee; --line: #c7cdc1; --accent: #205b49; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1.06rem/1.64 system-ui, sans-serif; }
+    main { width: min(55rem, 100% - 2.25rem); margin-inline: auto; padding-block: 1.5rem 4rem; }
+    a { color: var(--accent); text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: .23em; }
+    nav, .kicker, figcaption { color: var(--muted); font-size: .93rem; }
+    .kicker { margin: 2.25rem 0 .5rem; color: var(--accent); font-weight: 700; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.1; }
+    h1 { margin: 0; max-width: 17ch; font-size: clamp(2.45rem, 6vw, 4.6rem); letter-spacing: -.045em; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+    p, li { max-width: 75ch; }
+    header > p:last-child { font-size: 1.16rem; }
+    figure { margin: 1.6rem 0; }
+    figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: .45rem; }
+    figcaption { margin-top: .5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem 1.2rem; margin-block: 1.35rem 2.2rem; }
+    .actions a:first-child { font-weight: 700; }
+    section { padding-top: 1.85rem; margin-top: 2.15rem; border-top: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+    td, th { padding: .65rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: #e5ebe3; }
+    ol, ul { padding-left: 1.4rem; }
+    li { padding-left: .15rem; margin-bottom: .7rem; }
+    @media (max-width: 34rem) { td, th { padding: .55rem .3rem; overflow-wrap: anywhere; } }
+  </style>
 </head>
-<body class="placeholder-page">
-  <main class="day-placeholder">
+<body>
+  <main>
+    <nav aria-label="Challenge"><a href="../directory/">All challenge days</a></nav>
     <header>
-      <p class="eyebrow">PAUL GIBBS · NOVEMBER 28, 2026</p>
-      <h1><span>Day 28</span> Feeling</h1>
-      <p class="theme-description">Explore emotion or physical sensation through geography, considering how people experience places and how those subjective impressions might be represented on a map.</p>
+      <p class="kicker">Day 28 · Touch · November 28, 2026</p>
+      <h1>A Seattle map you can read by touch</h1>
+      <p>I built a 3D-printable map of the blocks around Seattle’s Washington Talking Book &amp; Braille Library for the Day 28 Touch prompt. A star marks the library entrance near 9th Avenue and Lenora Street. The 250 mm square plate includes a raised title in print and uncontracted Braille, an arrow pointing to grid north, and a touch key on the same plate.</p>
     </header>
-    <p class="status-badge">Planned · Map not implemented</p>
-    <p class="placeholder-note">This day's map is still to come. The theme is ready; the subject, data, and final output will be documented as the project takes shape.</p>
-    <nav class="placeholder-links" aria-label="Day 28 project links">
-      <a href="https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day28" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
-      <a href="readme.md">Project notes</a>
-      <a href="../directory/index.html">All days</a>
-    </nav>
+    <figure>
+      <img src="assets/seattle-braille-library-slicer.png" width="653" height="623" alt="Slicer view of a square Seattle tactile map. Raised print and Braille sit above the street network beside a north arrow. A white star marks the library near the center. Green walking features, white roads, and blue buildings correspond to the tactile key below.">
+      <figcaption>Slicer preview of the Washington Talking Book &amp; Braille Library plate. The upper band holds the title and north arrow. The lower band holds the touch key.</figcaption>
+    </figure>
+    <p>The key repeats the map’s patterns in raised form, with a continuous rib for a road, spaced dots for a sidewalk, diagonal ribs for a building, and three raised bars for a marked crossing. A matching star is labeled <strong>You are here</strong> in print and Braille. The colors in the slicer preview distinguish the filament assignments. The raised patterns carry that information by touch.</p>
+    <div class="actions">
+      <a href="print/seattle-braille-library-square.3mf" download>Download the 250 mm Seattle 3MF</a>
+      <a href="https://github.com/PaulGibbs3rd/STL-Export-ArcGIS-Pro">ArcGIS Pro add-in and source</a>
+      <a href="https://github.com/PaulGibbs3rd/STL-Export-ArcGIS-Pro/blob/main/Tactile/Samples/Seattle-Braille-Library.json">Built-in Seattle recipe</a>
+    </div>
+    <section aria-labelledby="data">
+      <h2 id="data">What data you need</h2>
+      <p>For a new location, load <strong>at least one queryable vector feature layer</strong> with a defined coordinate system into a 2D map or local scene in ArcGIS Pro. For a street map like this one, load roads, sidewalks, and buildings together with crossings. A web basemap can help locate the area. The add-in reads feature geometry from the layers you select and takes terrain heights from a separate elevation source.</p>
+      <table>
+        <thead><tr><th scope="col">Layer</th><th scope="col">ArcGIS Pro input</th><th scope="col">Use</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Roads</th><td>Polyline centerlines</td><td>Use for the road network. Centerlines also help orient crossings that are supplied as points.</td></tr>
+          <tr><th scope="row">Sidewalks</th><td>Polylines</td><td>Use mapped pedestrian lines. Add both sides of a street when you want the print to show both.</td></tr>
+          <tr><th scope="row">Buildings</th><td>Footprint polygons</td><td>Use actual footprints. Print relief is configurable, so source building heights are optional.</td></tr>
+          <tr><th scope="row">Marked crossings</th><td>Polylines or points</td><td>Optional. Lines should follow the pedestrian travel direction. Points give locations. A crossed-street name such as <code>ONSTREET</code> and nearby roads help infer the direction.</td></tr>
+          <tr><th scope="row">Terrain</th><td>Single-band elevation raster or Scene Ground</td><td>Optional for a flat plate and needed for terrain relief. Use valid elevation values across the print area and set the source’s vertical units.</td></tr>
+          <tr><th scope="row">You are here</th><td>One reference point or manual placement</td><td>Optional. Use a point at the entrance or landmark inside the print area, or place the star on the 3D preview.</td></tr>
+        </tbody>
+      </table>
+      <p>Separate role-ready layers are the simplest setup. A file geodatabase or a queryable feature service works. For Overture, extract the local building footprints and transportation lines and load them into ArcGIS Pro as feature layers. If you use a shared transportation layer, expose the scalar <code>subtype</code>, <code>class</code>, and <code>subclass</code> fields for filtering, or use an explicit <code>tactile_role</code> field. Materialize sidewalk and crossing spans as their own geometries before loading them. Use known crossing or sidewalk inventories when coverage matters. <a href="https://docs.overturemaps.org/schema/reference/transportation/segment/">Overture transportation schema</a></p>
+    </section>
+    <section aria-labelledby="build">
+      <h2 id="build">Build and export a tactile map</h2>
+      <ol>
+        <li>Install the <a href="https://github.com/PaulGibbs3rd/STL-Export-ArcGIS-Pro/blob/main/STL%20Export%20Tool.esriAddinX">v1.3 ArcGIS Pro add-in</a> on Windows with ArcGIS Pro 3.7 and open <strong>STL Export → Tactile Map</strong>. Click <strong>Braille Library</strong> to try the embedded Day 28 recipe. The example includes its features and sampled terrain.</li>
+        <li>For your own map, add the local source layers, click <strong>Refresh layers</strong>, and assign each layer to its role. Select an elevation raster or <strong>Scene Ground</strong> and set the source elevation units if you want terrain. Enter a title and source credits.</li>
+        <li>Choose <strong>Square</strong> for a title, north arrow, and touch key on the same plate. Set the width to fit the printer. Click <strong>Draw print area</strong>, drag around the blocks you want, then click <strong>Build from drawn area</strong>. You can also build from the current extent. Start with a few blocks so the symbols stay far enough apart to follow by touch.</li>
+        <li>Assign a <strong>Reference point layer</strong> or use <strong>Place star</strong> and click the preview. Inspect the map in <strong>Top</strong>, <strong>Side</strong>, and <strong>Isometric</strong> views. Check crossing direction against the source and review any displacement notes. Set <strong>Walking bearing (°)</strong> for individual crossings if needed. Use the role settings to adjust feature widths, relief, and filament slots, then click <strong>Apply plate and role edits</strong>.</li>
+        <li>Check <strong>I reviewed the current model</strong> and choose <strong>Export STL, 3MF and legend</strong>. The export includes the map, a separate optional key, a saved recipe, and a print guide. Choose the multipart <strong>3MF</strong> for filament assignment. Open it in OrcaSlicer, select the Snapmaker U1 profile, match the four part slots to your loaded spools, and check the sliced layers. Use <strong>STL</strong> for a single-material mesh.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="sources">
+      <h2 id="sources">Seattle data sources</h2>
+      <ul>
+        <li><strong>Roads and buildings</strong> came from Overture Maps release <code>2026-11-18.0</code>. © OpenStreetMap contributors and applicable Overture sources. ODbL applies to the Overture-derived data. <a href="https://docs.overturemaps.org/attribution/">Overture attribution and licensing</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap copyright</a></li>
+        <li><strong>Sidewalks and active marked crossings</strong> came from Seattle Department of Transportation. <a href="https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Sidewalks_CDL/FeatureServer/0">Seattle sidewalk lines</a> · <a href="https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Marked_Crosswalks_%28Active%29/FeatureServer/0">Seattle marked crossings</a></li>
+        <li><strong>Terrain</strong> came from the USGS National Map 3D Elevation Program bare-earth elevation data in meters. <a href="https://www.usgs.gov/3d-elevation-program">USGS 3DEP</a></li>
+        <li><strong>Library reference</strong> used Seattle address and frontage context and the Washington Secretary of State’s directions. The star marks an estimated location at 9th Avenue and Lenora Street. <a href="https://www.sos.wa.gov/vi/node/13745">Library directions</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="verification">
+      <h2 id="verification">Print verification</h2>
+      <p>I checked the exported mesh for closed surfaces and sliced the four-part model in OrcaSlicer using a Snapmaker U1 profile with a 0.4 mm nozzle and 0.12 mm layers. Physical print quality and tactile readability still need testing.</p>
+    </section>
   </main>
 </body>
 </html>

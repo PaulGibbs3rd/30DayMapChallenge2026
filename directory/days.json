@@ -289,9 +289,11 @@
       "day": 28,
       "date": "2026-11-28",
       "theme": "Senses: Feeling",
-      "title": "Feeling",
-      "description": "Translate an emotion, atmosphere, or felt experience of place into a geographic expression.",
-      "status": "planned"
+      "title": "A Seattle map you can read by touch",
+      "pageLabel": "Open guide",
+      "description": "Build and 3D-print a tactile neighborhood map around Seattle’s Washington Talking Book & Braille Library.",
+      "status": "complete",
+      "tags": ["Touch", "ArcGIS Pro", "3D printing", "Braille"]
     },
     {
       "day": 29,
