@@ -3,25 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Day 29 of Paul Gibbs's 30DayMapChallenge 2026: Raster. Planned map; explore the theme and project links.">
-  <meta name="theme-color" content="#f5f0e5">
-  <title>Day 29: Raster | 30DayMapChallenge 2026</title>
-  <link rel="stylesheet" href="../directory/placeholder.css">
+  <meta name="description" content="A daily satellite image puzzle. Compare three pairs of Landsat patches, reveal color infrared, and share your score.">
+  <meta name="theme-color" content="#f6f3e9">
+  <title>Pixel Detective Daily · Day 29 Raster</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="https://js.arcgis.com/5.2/esri/themes/dark/main.css">
+  <link rel="stylesheet" href="style.css">
+  <script id="arcgis-cdn" type="module" src="https://js.arcgis.com/5.2/" async></script>
+  <script type="module" src="app.js"></script>
 </head>
-<body class="placeholder-page">
-  <main class="day-placeholder">
-    <header>
-      <p class="eyebrow">PAUL GIBBS · NOVEMBER 29, 2026</p>
-      <h1><span>Day 29</span> Raster</h1>
-      <p class="theme-description">Work with gridded imagery or other pixel-based information, exploring how resolution, values, and color can reveal a geographic pattern or landscape.</p>
-    </header>
-    <p class="status-badge">Planned · Map not implemented</p>
-    <p class="placeholder-note">This day's map is still to come. The theme is ready; the subject, data, and final output will be documented as the project takes shape.</p>
-    <nav class="placeholder-links" aria-label="Day 29 project links">
-      <a href="https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day29" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
-      <a href="readme.md">Project notes</a>
-      <a href="../directory/index.html">All days</a>
+<body>
+  <div class="site-shell">
+    <nav class="masthead" aria-label="Site navigation">
+      <a class="back" href="../directory/">← All maps</a>
+      <span class="challenge">30 Day Map Challenge <span aria-hidden="true">/</span> Day 29 · Raster</span>
+      <div class="nav-actions">
+        <a id="today-link" href="./" hidden>Today’s puzzle</a>
+        <button id="archive-open" type="button" class="archive-button" disabled>Archive <span aria-hidden="true">↗</span></button>
+      </div>
     </nav>
-  </main>
+
+    <main>
+      <header class="intro">
+        <h1>Pixel Detective <em>Daily</em></h1>
+        <p>One satellite scene. Three guesses. A different place every day.</p>
+      </header>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <section id="game" class="game" aria-label="Daily puzzle" aria-busy="true">
+        <figure class="map-card">
+          <div class="map-toolbar">
+            <span id="puzzle-label" class="mono">Daily puzzle</span>
+            <div class="view-switch" role="group" aria-label="Image bands">
+              <button type="button" id="natural-mode" aria-pressed="true" disabled>Natural</button>
+              <button type="button" id="infrared-mode" aria-pressed="false" disabled>Infrared</button>
+            </div>
+          </div>
+          <div id="map-stage" class="map-stage" role="group" aria-label="Satellite image with locations A and B">
+            <div id="map-static" class="map-surface" aria-hidden="true">
+              <img id="raster" alt="" width="720" height="480" hidden>
+              <canvas id="outlines" width="720" height="480" hidden></canvas>
+            </div>
+            <div id="map-sdk" class="map-surface sdk" aria-hidden="true"></div>
+            <p id="map-message" class="map-message">Loading today’s image…</p>
+          </div>
+          <figcaption class="map-caption">
+            <span>Landsat <span aria-hidden="true">/</span> 30 m source pixels</span>
+            <span id="image-caption">Natural color</span>
+          </figcaption>
+        </figure>
+
+        <div class="play-panel">
+          <div id="round-panel">
+            <div class="round-header">
+              <p id="round-label" class="mono">Round 1 of 3</p>
+              <div id="progress" class="progress" role="group" aria-label="Round progress"></div>
+            </div>
+            <h2 id="round-heading" tabindex="-1">Which patch shows more vegetation?</h2>
+            <p id="round-instructions" class="instructions">Choose A or B, then see what infrared reveals.</p>
+            <div class="choices" role="group" aria-label="Choose a patch">
+              <button type="button" data-patch="A" aria-pressed="false" disabled><span class="patch-badge">A</span><span>Patch A</span></button>
+              <button type="button" data-patch="B" aria-pressed="false" disabled><span class="patch-badge dashed">B</span><span>Patch B</span></button>
+            </div>
+            <details id="clues" hidden>
+              <summary>Describe the visible clues</summary>
+              <dl><dt>Patch A</dt><dd id="clue-a"></dd><dt>Patch B</dt><dd id="clue-b"></dd></dl>
+            </details>
+            <section id="reveal" class="reveal" aria-labelledby="reveal-heading" hidden>
+              <h3 id="reveal-heading" tabindex="-1"></h3>
+              <p id="reveal-copy"></p>
+            </section>
+            <button id="round-action" type="button" class="primary" disabled>Lock in guess</button>
+          </div>
+
+          <section id="result-panel" aria-labelledby="result-heading" hidden>
+            <p class="mono">Puzzle complete</p>
+            <h2 id="result-heading" class="score" tabindex="-1"></h2>
+            <div id="result-marks" class="progress result-marks" role="group"></div>
+            <p id="result-place" class="result-place"></p>
+            <p id="result-context" class="instructions"></p>
+            <p id="result-date" class="mono result-date"></p>
+            <button id="share" type="button" class="primary">Share result</button>
+            <p id="share-status" class="share-status" role="status"></p>
+            <textarea id="share-text" aria-label="Share text" readonly rows="4" hidden></textarea>
+            <div id="replays" class="replays" aria-label="Review a reveal"></div>
+          </section>
+
+          <section id="empty-panel" aria-labelledby="empty-heading" hidden>
+            <h2 id="empty-heading" tabindex="-1"></h2>
+            <p id="empty-copy" class="instructions"></p>
+            <button id="retry" type="button" class="primary" hidden>Retry</button>
+            <a id="empty-today" class="secondary" href="./" hidden>Today’s puzzle</a>
+          </section>
+        </div>
+      </section>
+
+      <details class="methods">
+        <summary>How the game scores a patch</summary>
+        <p>Each answer uses median NDVI, a measure of vegetation greenness calculated from red and near-infrared reflectance. In the reveal, assigning near infrared to the red display channel usually makes vegetation look red. The measurements describe the patches on the date of the satellite image.</p>
+        <p><a href="https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index">USGS Landsat NDVI</a> · <a href="./readme.md">Project and data notes</a></p>
+      </details>
+    </main>
+
+    <footer class="footer">
+      <span>Imagery from NASA and USGS Landsat</span>
+      <a href="./spec.md">Game spec</a>
+    </footer>
+  </div>
+
+  <dialog id="archive" aria-labelledby="archive-heading">
+    <div class="dialog-header">
+      <h2 id="archive-heading">Puzzle archive</h2>
+      <form method="dialog"><button type="submit" class="secondary" autofocus>Close</button></form>
+    </div>
+    <p id="archive-note"></p>
+    <ol id="archive-list" class="archive-list"></ol>
+  </dialog>
 </body>
 </html>

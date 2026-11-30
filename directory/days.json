@@ -299,9 +299,11 @@
       "day": 29,
       "date": "2026-11-29",
       "theme": "Raster",
-      "title": "Raster",
-      "description": "Build a geographic story with pixels, imagery, or another continuous gridded surface.",
-      "status": "planned"
+      "title": "Pixel Detective Daily",
+      "description": "Read the clues in a Landsat scene, reveal the infrared view, and share your score. Thirty puzzles visit thirty places around the world.",
+      "status": "complete",
+      "image": "../day29/data/001/1-natural.jpg",
+      "tags": ["Landsat", "Color infrared", "Daily game", "ArcGIS Maps SDK for JavaScript"]
     },
     {
       "day": 30,

@@ -86,7 +86,7 @@ Pages for planned days are placeholders until those maps are implemented. All 30
 | 26 | Water | Complete — Where the Elwha Built Land | [Page](https://paulgibbs3rd.github.io/30DayMapChallenge2026/day26/) · [Source](https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day26) · [Notes](day26/readme.md) |
 | 27 | New tool | Complete — ArcGIS Agent Skills Extension | [Page](https://paulgibbs3rd.github.io/30DayMapChallenge2026/day27/) · [Source](https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day27) · [Notes](day27/readme.md) |
 | 28 | Senses: Feeling (Touch) | Complete | [Page](https://paulgibbs3rd.github.io/30DayMapChallenge2026/day28/) · [Source](https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day28) · [Notes](day28/readme.md) |
-| 29 | Raster | Planned | [Page](https://paulgibbs3rd.github.io/30DayMapChallenge2026/day29/) · [Source](https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day29) · [Notes](day29/readme.md) |
+| 29 | Raster | Complete — Pixel Detective Daily | [Page](https://paulgibbs3rd.github.io/30DayMapChallenge2026/day29/) · [Source](https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day29) · [Notes](day29/readme.md) |
 | 30 | Pen & paper | Planned | [Page](https://paulgibbs3rd.github.io/30DayMapChallenge2026/day30/) · [Source](https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day30) · [Notes](day30/readme.md) |
 
 ## Add or finish a day
