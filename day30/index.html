@@ -3,25 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Day 30 of Paul Gibbs's 30DayMapChallenge 2026: Pen &amp; paper. Planned map; explore the theme and project links.">
-  <meta name="theme-color" content="#f5f0e5">
-  <title>Day 30: Pen &amp; paper | 30DayMapChallenge 2026</title>
-  <link rel="stylesheet" href="../directory/placeholder.css">
+  <meta name="description" content="Trace the history of pen, paper, and hand-drawn maps through seven archival objects and a modern locator map.">
+  <meta name="theme-color" content="#eee4ce">
+  <title>Pen, Paper &amp; the Map · Day 30</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.arcgis.com/5.2/" type="module" async></script>
+  <script src="app.js" type="module"></script>
 </head>
-<body class="placeholder-page">
-  <main class="day-placeholder">
-    <header>
-      <p class="eyebrow">PAUL GIBBS · NOVEMBER 30, 2026</p>
-      <h1><span>Day 30</span> Pen &amp; paper</h1>
-      <p class="theme-description">Finish the challenge with an analogue map, using hand-drawn marks, physical materials, and deliberate choices about what to observe and include.</p>
-    </header>
-    <p class="status-badge">Planned · Map not implemented</p>
-    <p class="placeholder-note">This day's map is still to come. The theme is ready; the subject, data, and final output will be documented as the project takes shape.</p>
-    <nav class="placeholder-links" aria-label="Day 30 project links">
-      <a href="https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day30" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
-      <a href="readme.md">Project notes</a>
-      <a href="../directory/index.html">All days</a>
+<body>
+  <div class="page">
+    <nav class="masthead" aria-label="Project navigation">
+      <a href="../directory/">← All challenge maps</a>
+      <span>30 Day Map Challenge <span class="separator">/</span> Day 30</span>
+      <a href="readme.md">Sources &amp; notes ↗</a>
     </nav>
-  </main>
+    <main>
+      <header class="intro">
+        <div>
+          <p class="eyebrow">Day 30 · Pen &amp; paper</p>
+          <h1>Pen, Paper <em>&amp; the Map</em></h1>
+          <p class="intro-copy">A history of the surfaces we drew on, the tools we drew with, and the places we put on the page.</p>
+          <button type="button" id="start-reading" class="folio-action begin" hidden>Read from the beginning ↓</button>
+        </div>
+        <a class="intro-credit" href="#portolan">Portolan detail · 1320–1350</a>
+      </header>
+
+      <nav class="timeline" aria-label="Historical timeline">
+        <ol id="timeline"></ol>
+      </nav>
+      <noscript>
+        <p>Enable JavaScript to explore the timeline and interactive map, or read the <a href="readme.md">exhibit notes and archival sources</a>.</p>
+      </noscript>
+
+      <div class="exhibit" id="exhibit" hidden>
+        <article class="object" aria-labelledby="object-title">
+          <div class="object-heading">
+            <div class="object-index">
+              <p class="eyebrow" id="period"></p>
+              <p class="folio-number" id="folio-number"></p>
+            </div>
+            <h2 id="object-title" tabindex="-1"></h2>
+            <p class="object-date" id="object-date"></p>
+          </div>
+          <figure class="artifact">
+            <button type="button" id="inspect-scan" class="artifact-mat" aria-haspopup="dialog">
+              <img id="artifact-image" alt="">
+              <span class="inspect-label" aria-hidden="true">Inspect scan <b>+</b></span>
+            </button>
+            <figcaption>
+              <span><strong id="medium"></strong><br><span id="credit"></span></span>
+              <a id="archive-link" target="_blank" rel="noopener noreferrer">View archive ↗</a>
+            </figcaption>
+          </figure>
+        </article>
+
+        <section class="locator" aria-labelledby="locator-heading">
+          <div class="locator-heading">
+            <div>
+              <p class="eyebrow">Geography</p>
+              <h2 id="locator-heading">Places in the story</h2>
+            </div>
+            <div class="map-actions" id="map-actions" hidden>
+              <calcite-button id="world-view" kind="neutral" appearance="outline" scale="s">World</calcite-button>
+              <calcite-button id="locate" scale="s">Locate</calcite-button>
+            </div>
+          </div>
+          <div class="map-frame" id="map-frame">
+            <div id="overview" class="map-overview">
+              <canvas id="overview-land" width="720" height="390" aria-hidden="true"></canvas>
+            </div>
+            <arcgis-map id="map" aria-label="Interactive locator map" inert></arcgis-map>
+            <span class="north-mark" aria-hidden="true">N</span>
+            <div id="map-pins" role="group" aria-label="Places on the locator map"></div>
+          </div>
+          <div class="place">
+            <span class="place-marker" id="place-number" aria-hidden="true"></span>
+            <div>
+              <p class="place-name" id="place-name"></p>
+              <p class="place-relation" id="place-relation"></p>
+            </div>
+            <button type="button" id="show-object" class="text-action">See object ↑</button>
+          </div>
+          <p class="locator-note">Pins mark places associated with the objects and stories. Coastlines show modern geography. <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a></p>
+        </section>
+
+        <div class="interpretation">
+          <section class="history" aria-labelledby="map-history-title">
+            <p class="eyebrow">Mapmaking</p>
+            <h3 id="map-history-title"></h3>
+            <p id="map-history"></p>
+            <ul class="sources" id="map-sources" aria-label="Mapmaking sources"></ul>
+          </section>
+          <section class="history" aria-labelledby="tools-history-title">
+            <p class="eyebrow">Pen &amp; paper</p>
+            <h3 id="tools-history-title"></h3>
+            <p id="tools-history"></p>
+            <ul class="sources" id="tools-sources" aria-label="Writing technology sources"></ul>
+          </section>
+        </div>
+        <nav class="folio-nav" aria-label="Read exhibits in order">
+          <button type="button" id="previous-chapter" class="folio-action chapter-step">
+            <span>← Previous</span><strong id="previous-label"></strong>
+          </button>
+          <button type="button" id="next-chapter" class="folio-action chapter-step">
+            <span>Next →</span><strong id="next-label"></strong>
+          </button>
+        </nav>
+      </div>
+      <section class="field-note" aria-labelledby="field-note-title">
+        <div>
+          <p class="eyebrow">The final challenge</p>
+          <h2 id="field-note-title">Make a pen-and-paper map</h2>
+          <p>With one pen, draw a line, a few dots, and some hatching on two scraps of paper. Notice where the ink spreads or skips. Pick a sheet and map a familiar place, using lines for paths, dots for landmarks, and hatching for terrain. Add a handwritten legend so someone else can read your marks.</p>
+        </div>
+        <a href="../directory/">Explore all 30 maps ↗</a>
+      </section>
+      <p class="sr-only" id="announcement" aria-live="polite"></p>
+    </main>
+    <footer>
+      <span>Paul Gibbs · November 30, 2026</span>
+      <a href="https://github.com/PaulGibbs3rd/30DayMapChallenge2026/tree/main/day30">Project source ↗</a>
+    </footer>
+  </div>
+  <dialog id="scan-reader" aria-labelledby="scan-title">
+    <header class="scan-header">
+      <div>
+        <p class="eyebrow">Archival scan</p>
+        <h2 id="scan-title"></h2>
+      </div>
+      <form method="dialog">
+        <button class="folio-action" type="submit" autofocus>Close</button>
+      </form>
+    </header>
+    <div class="scan-controls" role="group" aria-label="Scan magnification">
+      <button class="folio-action" type="button" id="scan-fit" aria-pressed="true">Fit to view</button>
+      <button class="folio-action" type="button" id="scan-actual" aria-pressed="false">Actual size</button>
+      <a id="scan-source" target="_blank" rel="noopener noreferrer">Archive record ↗</a>
+    </div>
+    <div id="scan-viewport" class="scan-viewport" role="region" aria-label="Scrollable scan" tabindex="0">
+      <div class="scan-stage"><img id="scan-image" alt=""></div>
+    </div>
+    <p class="scan-credit" id="scan-credit"></p>
+  </dialog>
 </body>
 </html>

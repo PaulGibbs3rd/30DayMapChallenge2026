@@ -309,9 +309,11 @@
       "day": 30,
       "date": "2026-11-30",
       "theme": "Pen & paper",
-      "title": "Pen & paper",
-      "description": "Make an analog map by hand, then photograph or scan the finished work for the collection.",
-      "status": "planned"
+      "title": "Pen, Paper & the Map",
+      "description": "Trace the history of writing tools and mapmaking through seven archival objects and an interactive locator map.",
+      "status": "complete",
+      "pageLabel": "Open exhibit",
+      "tags": ["Historical maps", "Archival scans", "Timeline", "ArcGIS Maps SDK for JavaScript"]
     }
   ]
 }
